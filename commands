@@ -1,0 +1,27 @@
+pg_ctl -D D:/pgsql/data -l logfile start
+
+psql -U postgres
+\c my_app_db
+
+\i 'D:/pgsql/schema.sql'
+
+# 201 + body
+curl -i -X POST localhost:3000/api/v1/users -H "Content-Type: application/json" -d '{"name":"Ann","email":"ann@x.com"}'
+
+# 409 duplicate email (service check, or 23505 race path)
+curl -i -X POST localhost:3000/api/v1/users -H "Content-Type: application/json" -d '{"name":"Ann2","email":"ann@x.com"}'
+
+# 400 missing field
+curl -i -X POST localhost:3000/api/v1/users -H "Content-Type: application/json" -d '{"name":"Bob"}'
+
+# 404 unknown id
+curl -i localhost:3000/api/v1/users/999999
+
+# 404 unmatched route (notFoundHandler)
+curl -i localhost:3000/api/v1/nope
+
+# 400 malformed JSON (entity.parse.failed mapping)
+curl -i -X POST localhost:3000/api/v1/users -H "Content-Type: application/json" -d '{"name":'
+
+# 204 delete
+curl -i -X DELETE localhost:3000/api/v1/users/1

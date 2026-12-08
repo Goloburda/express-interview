@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Environment — NEVER commit
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logfile
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Test / build output
+coverage/
+dist/
